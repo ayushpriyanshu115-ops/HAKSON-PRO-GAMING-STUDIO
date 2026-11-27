@@ -1,10 +1,277 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>HAKSON PRO GAMING STUDIO</title><style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--muted:#a7abb4;--red:#ff3048;--line:#30333a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f8;font:15px system-ui,sans-serif}a{color:inherit;text-decoration:none}.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;background:#101114ed;z-index:5}.logo,.avatar{background:linear-gradient(135deg,#ff3048,#67202d);display:grid;place-items:center;font-weight:900}.logo{width:38px;height:38px;border-radius:12px}.brand{font-weight:800}.brand span{color:var(--red)}main{max-width:1120px;margin:auto;padding:22px 16px 60px}.banner{height:185px;border-radius:20px;background:radial-gradient(circle at 80% 20%,#6d1b2d,transparent 35%),linear-gradient(120deg,#202a43,#17181d 55%,#3d1621);display:flex;align-items:end;padding:24px}.banner h1{font-size:clamp(24px,5vw,42px);margin:0;font-weight:900}.profile{display:flex;align-items:center;gap:18px;padding:22px 4px;flex-wrap:wrap}.avatar{width:84px;height:84px;border-radius:50%;font-size:27px;border:4px solid var(--bg)}.meta{flex:1;min-width:190px}.meta h2{margin:0 0 5px;font-size:24px}.muted,.hint{color:var(--muted);line-height:1.5}.btn{display:inline-flex;background:var(--red);border-radius:999px;padding:11px 18px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 24px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block}.stat small{color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:18px}.tab{white-space:nowrap;background:none;border:0;color:var(--muted);padding:13px 16px;font:inherit;border-bottom:2px solid transparent}.tab.active{color:white;border-color:var(--red)}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}.hint{font-size:13px}.card{margin-top:18px}.card h3{margin:0 0 8px}.footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--muted);font-size:13px}@media(max-width:560px){.banner{height:145px}.stats{gap:7px}.stat{padding:10px}.profile{gap:12px}.avatar{width:72px;height:72px}}
-</style></head><body><header class="top"><div class="logo">HP</div><div class="brand">HAKSON PRO <span>GAMING STUDIO</span></div></header><main>
-<section class="banner"><h1>HAKSON PRO GAMING</h1></section><section class="profile"><div class="avatar">HP</div><div class="meta"><h2>Hakson Pro Gaming</h2><div class="muted">@haksonprogaming · Public channel</div><div class="muted">Free Fire gaming videos, entertainment and Shorts.</div></div><a class="btn" href="https://www.youtube.com/@haksonprogaming" target="_blank" rel="noopener">Open YouTube Channel ↗</a></section>
-<section class="stats"><div class="stat"><b>Public channel</b><small>Channel information</small></div><div class="stat"><b>Videos & Shorts</b><small>Watch on YouTube</small></div><div class="stat"><b>Manager access</b><small>Official Studio sign-in</small></div></section>
-<nav class="tabs"><button class="tab active" data-view="videos">Videos</button><button class="tab" data-view="shorts">Shorts</button><button class="tab" data-view="live">Live</button><button class="tab" data-view="about">About</button></nav>
-<h3 id="heading">Latest videos</h3><iframe class="player" id="player" title="Hakson Pro Gaming uploads" src="https://www.youtube-nocookie.com/embed?listType=user_uploads&amp;list=UCRHbYSZHfDQvxZsJM3vbd4A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><p class="hint" id="hint">Videos use YouTube's official embedded player. Some videos may not allow embedding.</p>
-<section class="card"><h3>Creator tools</h3><p class="muted">Use your authorized Manager account in official YouTube Studio for the tools available to your role.</p><a class="btn" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio ↗</a></section><section class="card"><h3>Privacy</h3><p class="muted">This app displays public channel content only. It never asks for your Google password or claims access to private channel analytics.</p></section></main><footer class="footer">Independent channel hub · Not affiliated with YouTube or Google.</footer>
-<script>const views={videos:['Latest videos','https://www.youtube-nocookie.com/embed/videoseries?list=UURHbYSZHfDQvxZsJM3vbd4A'],shorts:['Shorts','https://www.youtube.com/@haksonprogaming/shorts'],live:['Live streams','https://www.youtube.com/@haksonprogaming/streams'],about:['About this channel',null]};document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));const v=views[b.dataset.view],p=document.getElementById('player');document.getElementById('heading').textContent=v[0];if(v[1]&&v[1].includes('embed')){p.style.display='block';p.src=v[1];document.getElementById('hint').textContent='Playback uses YouTube official embedded player.'}else{p.style.display='none';document.getElementById('hint').textContent=v[1]?'Open '+v[0]+' on YouTube: '+v[1]:'Channel details are available on the public YouTube channel.'}}));</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>HAKSON PRO GAMING STUDIO</title>
+<style>
+:root{--bg:#101114;--panel:#1b1d22;--panel2:#22252c;--text:#f5f5f5;--muted:#9da3af;--accent:#ff3535;--border:#30333b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#15161a;border-right:1px solid var(--border);padding:22px 14px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.logo{width:45px;height:45px;border-radius:13px;background:linear-gradient(135deg,#ff3535,#8c0808);display:grid;place-items:center;font-weight:900;font-size:17px}
+.brand h2{font-size:14px;margin:0}
+.brand small{color:var(--muted);font-size:10px}
+.nav-label{color:#777e89;font-size:10px;margin:22px 10px 10px;letter-spacing:1.5px}
+.nav button{display:flex;width:100%;padding:13px 12px;border:0;background:transparent;color:#b7bbc4;border-radius:9px;text-align:left;margin:4px 0;gap:12px;font-size:14px}
+.nav button.active,.nav button:hover{background:#302024;color:white}
+.nav button.active{border-left:3px solid var(--accent)}
+.main{flex:1;min-width:0;padding:25px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.top h1{font-size:23px;margin:0}
+.top small{color:var(--muted)}
+.channel{display:flex;align-items:center;gap:10px}
+.channel-logo{width:38px;height:38px;border-radius:50%;background:#a81717;display:grid;place-items:center;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.banner{background:linear-gradient(110deg,#330c0c,#18191e 65%,#421010);padding:28px;border-radius:15px;margin-bottom:20px;border:1px solid #482020}
+.banner h2{font-size:26px;margin:0 0 8px}
+.banner p{color:#d2bcbc;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;min-width:0}
+.card small{color:var(--muted)}
+.number{font-size:25px;font-weight:bold;margin-top:12px}
+.card h3{font-size:16px;margin:0 0 14px}
+.section-title{font-size:18px;margin:25px 0 14px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.btn{background:var(--accent);border:0;color:white;border-radius:8px;padding:11px 15px;font-weight:bold}
+.btn.secondary{background:#30343d}
+.btn.danger{background:#722323}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+input{width:100%;background:#111318;color:white;border:1px solid var(--border);padding:12px;border-radius:8px;margin:7px 0 14px}
+label{font-size:13px;color:#c9cbd1}
+.form{max-width:500px}
+.item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item strong{font-size:14px}
+.amount{color:#65d99b;font-weight:bold}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#17191e;border-radius:10px}
+.notice{background:#29251c;border:1px solid #594a27;padding:13px;border-radius:9px;color:#e9d5a2;font-size:13px;line-height:1.6}
+footer{color:#777e89;text-align:center;font-size:11px;padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:190px}}
+@media(max-width:600px){
+.app{display:block}.sidebar{position:fixed;z-index:5;bottom:0;left:0;right:0;width:100%;height:66px;padding:5px;background:#17181d;border-right:0;border-top:1px solid var(--border)}
+.brand,.nav-label{display:none}.nav{display:flex;justify-content:space-around}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;margin:0;font-size:10px;border-left:0!important;flex:1}
+.nav button span{font-size:17px}.main{padding:18px 14px 85px}.top h1{font-size:19px}.grid{gap:9px}.card{padding:13px}.number{font-size:21px}.banner{padding:22px}.banner h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">HP</div><div><h2>HAKSON PRO</h2><small>GAMING STUDIO</small></div></div>
+<div class="nav-label">MAIN MENU</div>
+<nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+<button data-page="videos"><span>▶</span>Videos</button>
+<button data-page="shorts"><span>▣</span>Shorts</button>
+<button data-page="analytics"><span>▥</span>Analytics</button>
+<button data-page="earnings"><span>₹</span>Earnings</button>
+<button data-page="settings"><span>⚙</span>Settings</button>
+</nav>
+</aside>
+
+<main class="main">
+<header class="top">
+<div><h1 id="pageTitle">Dashboard</h1><small>Welcome to your gaming studio</small></div>
+<div class="channel"><div class="channel-logo">HP</div><strong>HAKSON PRO</strong></div>
+</header>
+
+<section class="page active" id="home">
+<div class="banner"><h2>HAKSON PRO GAMING</h2><p>Your Gaming Channel • Creator Dashboard</p>
+<div class="actions"><button class="btn" onclick="showPage('videos')">Watch Videos</button><button class="btn secondary" onclick="showPage('analytics')">View Analytics</button></div></div>
+<div class="grid">
+<div class="card"><small>Subscribers</small><div class="number" id="homeSubs">—</div></div>
+<div class="card"><small>Total Views</small><div class="number" id="homeViews">—</div></div>
+<div class="card"><small>Videos</small><div class="number">YouTube</div></div>
+<div class="card"><small>My Earnings</small><div class="number" id="homeEarn">₹0</div></div>
+</div>
+<div class="card"><h3>Welcome, Creator!</h3><p class="muted">Manage your channel content, check your manually entered analytics and maintain your earnings records here.</p></div>
+<h3 class="section-title">Quick Access</h3>
+<div class="grid">
+<div class="card"><h3>Videos</h3><p class="muted">Watch your public uploads.</p><button class="btn secondary" onclick="showPage('videos')">Open Videos</button></div>
+<div class="card"><h3>Shorts</h3><p class="muted">Add and play Shorts using video IDs.</p><button class="btn secondary" onclick="showPage('shorts')">Open Shorts</button></div>
+<div class="card"><h3>Analytics</h3><p class="muted">Maintain your channel statistics.</p><button class="btn secondary" onclick="showPage('analytics')">Open Analytics</button></div>
+<div class="card"><h3>Earnings</h3><p class="muted">Add your earning records.</p><button class="btn secondary" onclick="showPage('earnings')">Open Earnings</button></div>
+</div>
+</section>
+
+<section class="page" id="videos">
+<div class="card">
+<h3>Latest Videos</h3>
+<p class="muted">Your public YouTube uploads playlist.</p>
+<iframe class="player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UURHbYSZHfDQvxZsJM3vbd4A" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+<p class="muted">अगर वीडियो नहीं चलता है तो इंटरनेट कनेक्शन और YouTube embedding उपलब्धता जाँचें।</p>
+<a href="https://www.youtube.com/@haksonprogaming/videos" target="_blank" rel="noopener"><button class="btn secondary">Open YouTube Videos</button></a>
+</div>
+</section>
+
+<section class="page" id="shorts">
+<div class="card">
+<h3>My Shorts</h3>
+<p class="muted">YouTube Short का Video ID डालो। वह यहाँ player में चलेगा।</p>
+<label>Short Video ID या YouTube URL</label>
+<input id="shortInput" placeholder="जैसे: dQw4w9WgXcQ या YouTube URL">
+<button class="btn" onclick="addShort()">Add Short</button>
+<div id="shortPlayer" style="margin-top:18px"></div>
+</div>
+<h3 class="section-title">Added Shorts</h3>
+<div class="card" id="shortList"><div class="empty">अभी कोई Short नहीं जोड़ा गया।</div></div>
+</section>
+
+<section class="page" id="analytics">
+<div class="notice">यह मैनुअल Analytics है। यहाँ तुम YouTube Studio से देखकर अपने आँकड़े भर सकते हो। ये लाइव YouTube आँकड़े नहीं हैं।</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><small>Subscribers</small><div class="number" id="anaSubs">—</div></div>
+<div class="card"><small>Total Views</small><div class="number" id="anaViews">—</div></div>
+<div class="card"><small>Video Views</small><div class="number" id="anaVideo">—</div></div>
+<div class="card"><small>Shorts Views</small><div class="number" id="anaShort">—</div></div>
+</div>
+<div class="card form">
+<h3>Update Channel Analytics</h3>
+<label>Subscribers</label><input type="number" id="subsInput" min="0" placeholder="Subscribers count">
+<label>Total Views</label><input type="number" id="viewsInput" min="0" placeholder="Total views">
+<label>Video Views</label><input type="number" id="videoInput" min="0" placeholder="Video views">
+<label>Shorts Views</label><input type="number" id="shortViewsInput" min="0" placeholder="Shorts views">
+<button class="btn" onclick="saveAnalytics()">Save Analytics</button>
+</div>
+</section>
+
+<section class="page" id="earnings">
+<div class="grid">
+<div class="card"><small>Total Recorded Earnings</small><div class="number" id="totalEarn">₹0</div></div>
+<div class="card"><small>Total Entries</small><div class="number" id="entryCount">0</div></div>
+</div>
+<div class="notice">यह तुम्हारा निजी मैनुअल रिकॉर्ड है। वास्तविक YouTube भुगतान यहाँ अपने आप नहीं आता। अपनी कमाई देखकर खुद दर्ज करो।</div>
+<div class="card form" style="margin-top:16px">
+<h3>Add Earning</h3>
+<label>Amount (₹)</label><input type="number" id="earnAmount" min="0" step="0.01" placeholder="जैसे 500">
+<label>Date</label><input type="date" id="earnDate">
+<label>Note</label><input id="earnNote" placeholder="जैसे November earning">
+<button class="btn" onclick="addEarning()">Save Earning</button>
+</div>
+<h3 class="section-title">Earning History</h3>
+<div class="card" id="earningList"><div class="empty">अभी कोई कमाई दर्ज नहीं है।</div></div>
+</section>
+
+<section class="page" id="settings">
+<div class="card">
+<h3>Channel Information</h3>
+<p class="muted">Channel Name: HAKSON PRO GAMING</p>
+<p class="muted">Channel ID: UCRHbYSZHfDQvxZsJM3vbd4A</p>
+<p class="muted">Uploads Playlist: UURHbYSZHfDQvxZsJM3vbd4A</p>
+<a href="https://www.youtube.com/@haksonprogaming" target="_blank" rel="noopener"><button class="btn">Open My Channel</button></a>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>My Dashboard Data</h3>
+<p class="muted">Analytics, Shorts list और Earnings इसी ब्राउज़र की local storage में सेव होते हैं।</p>
+<button class="btn danger" onclick="resetData()">Reset Dashboard Data</button>
+</div>
+</section>
+
+<footer>HAKSON PRO GAMING STUDIO • Creator Dashboard</footer>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function get(key, fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function put(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function showPage(name){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+$(name).classList.add('active');
+const titles={home:'Dashboard',videos:'Videos',shorts:'Shorts',analytics:'Analytics',earnings:'Earnings',settings:'Settings'};
+$('pageTitle').textContent=titles[name];
+window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function fmt(n){return Number(n||0).toLocaleString('en-IN')}
+function loadAnalytics(){
+const a=get('haksonAnalytics',{});
+$('anaSubs').textContent=$('homeSubs').textContent=a.subs==null?'—':fmt(a.subs);
+$('anaViews').textContent=$('homeViews').textContent=a.views==null?'—':fmt(a.views);
+$('anaVideo').textContent=a.video==null?'—':fmt(a.video);
+$('anaShort').textContent=a.short==null?'—':fmt(a.short);
+$('subsInput').value=a.subs??'';
+$('viewsInput').value=a.views??'';
+$('videoInput').value=a.video??'';
+$('shortViewsInput').value=a.short??'';
+}
+function saveAnalytics(){
+const fields=['subsInput','viewsInput','videoInput','shortViewsInput'];
+if(fields.some(id=>$(id).value!==''&&Number($(id).value)<0)){alert('कृपया सही संख्या डालें');return}
+put('haksonAnalytics',{subs:$('subsInput').value===''?null:Number($('subsInput').value),views:$('viewsInput').value===''?null:Number($('viewsInput').value),video:$('videoInput').value===''?null:Number($('videoInput').value),short:$('shortViewsInput').value===''?null:Number($('shortViewsInput').value)});
+loadAnalytics();alert('Analytics सेव हो गया!');
+}
+function videoId(raw){
+let s=raw.trim();
+try{if(s.includes('youtube.com')||s.includes('youtu.be')){let u=new URL(s);return u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()}}catch(e){}
+return s;
+}
+function loadShorts(){
+const list=get('haksonShorts',[]);
+$('shortList').innerHTML=list.length?'':'<div class="empty">अभी कोई Short नहीं जोड़ा गया।</div>';
+list.forEach((id,i)=>{
+const div=document.createElement('div');div.className='item';
+const name=document.createElement('strong');name.textContent='Short '+(i+1)+' • '+id;
+const actions=document.createElement('div');
+const play=document.createElement('button');play.className='btn secondary';play.textContent='Play';play.onclick=()=>playShort(id);
+const del=document.createElement('button');del.className='btn danger';del.textContent='Delete';del.style.marginLeft='6px';del.onclick=()=>{const a=get('haksonShorts',[]);a.splice(i,1);put('haksonShorts',a);loadShorts()};
+actions.append(play,del);div.append(name,actions);$('shortList').append(div);
+});
+}
+function addShort(){
+const id=videoId($('shortInput').value);
+if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){alert('सही YouTube Video ID या URL डालो।');return}
+const a=get('haksonShorts',[]);if(!a.includes(id))a.unshift(id);
+put('haksonShorts',a);$('shortInput').value='';loadShorts();playShort(id);
+}
+function playShort(id){
+$('shortPlayer').innerHTML='<iframe class="player" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+}
+function loadEarnings(){
+const a=get('haksonEarnings',[]);
+const total=a.reduce((s,x)=>s+Number(x.amount),0);
+$('totalEarn').textContent=$('homeEarn').textContent='₹'+fmt(total);
+$('entryCount').textContent=fmt(a.length);
+$('earningList').innerHTML=a.length?'':'<div class="empty">अभी कोई कमाई दर्ज नहीं है।</div>';
+a.forEach((x,i)=>{
+const div=document.createElement('div');div.className='item';
+const info=document.createElement('div');
+const strong=document.createElement('strong');strong.textContent=x.note||'Earning';
+const small=document.createElement('div');small.className='muted';small.textContent=x.date||'';
+info.append(strong,small);
+const right=document.createElement('div');right.style.textAlign='right';
+const amount=document.createElement('div');amount.className='amount';amount.textContent='₹'+fmt(x.amount);
+const del=document.createElement('button');del.className='btn danger';del.style.padding='6px 9px';del.style.marginTop='6px';del.textContent='Delete';
+del.onclick=()=>{const b=get('haksonEarnings',[]);b.splice(i,1);put('haksonEarnings',b);loadEarnings()};
+right.append(amount,del);div.append(info,right);$('earningList').append(div);
+});
+}
+function addEarning(){
+const amount=Number($('earnAmount').value);
+if(!Number.isFinite(amount)||amount<=0){alert('सही रकम डालो।');return}
+const a=get('haksonEarnings',[]);
+a.unshift({amount,date:$('earnDate').value,note:$('earnNote').value.trim()||'Earning'});
+put('haksonEarnings',a);
+$('earnAmount').value='';$('earnNote').value='';loadEarnings();alert('कमाई सेव हो गई!');
+}
+function resetData(){
+if(confirm('क्या Analytics, Shorts और Earnings का सारा सेव डेटा हटाना चाहते हो?')){
+['haksonAnalytics','haksonShorts','haksonEarnings'].forEach(k=>localStorage.removeItem(k));
+loadAnalytics();loadShorts();loadEarnings();alert('Dashboard data reset हो गया।');
+}
+}
+$('earnDate').value=new Date().toISOString().slice(0,10);
+loadAnalytics();loadShorts();loadEarnings();
+</script>
+</body>
+</html>
