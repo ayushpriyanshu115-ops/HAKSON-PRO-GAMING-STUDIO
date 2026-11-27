@@ -1,10 +1,103 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>HAKSON PRO GAMING STUDIO</title><style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--muted:#a7abb4;--red:#ff3048;--line:#30333a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f8;font:15px system-ui,sans-serif}a{color:inherit;text-decoration:none}.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;background:#101114ed;z-index:5}.logo,.avatar{background:linear-gradient(135deg,#ff3048,#67202d);display:grid;place-items:center;font-weight:900}.logo{width:38px;height:38px;border-radius:12px}.brand{font-weight:800}.brand span{color:var(--red)}main{max-width:1120px;margin:auto;padding:22px 16px 60px}.banner{height:185px;border-radius:20px;background:radial-gradient(circle at 80% 20%,#6d1b2d,transparent 35%),linear-gradient(120deg,#202a43,#17181d 55%,#3d1621);display:flex;align-items:end;padding:24px}.banner h1{font-size:clamp(24px,5vw,42px);margin:0;font-weight:900}.profile{display:flex;align-items:center;gap:18px;padding:22px 4px;flex-wrap:wrap}.avatar{width:84px;height:84px;border-radius:50%;font-size:27px;border:4px solid var(--bg)}.meta{flex:1;min-width:190px}.meta h2{margin:0 0 5px;font-size:24px}.muted,.hint{color:var(--muted);line-height:1.5}.btn{display:inline-flex;background:var(--red);border-radius:999px;padding:11px 18px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 24px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block}.stat small{color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:18px}.tab{white-space:nowrap;background:none;border:0;color:var(--muted);padding:13px 16px;font:inherit;border-bottom:2px solid transparent}.tab.active{color:white;border-color:var(--red)}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}.hint{font-size:13px}.card{margin-top:18px}.card h3{margin:0 0 8px}.footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--muted);font-size:13px}@media(max-width:560px){.banner{height:145px}.stats{gap:7px}.stat{padding:10px}.profile{gap:12px}.avatar{width:72px;height:72px}}
-</style></head><body><header class="top"><div class="logo">HP</div><div class="brand">HAKSON PRO <span>GAMING STUDIO</span></div></header><main>
-<section class="banner"><h1>HAKSON PRO GAMING</h1></section><section class="profile"><div class="avatar">HP</div><div class="meta"><h2>Hakson Pro Gaming</h2><div class="muted">@haksonprogaming · Public channel</div><div class="muted">Free Fire gaming videos, entertainment and Shorts.</div></div><a class="btn" href="https://www.youtube.com/@haksonprogaming" target="_blank" rel="noopener">Open YouTube Channel ↗</a></section>
-<section class="stats"><div class="stat"><b>Public channel</b><small>Channel information</small></div><div class="stat"><b>Videos & Shorts</b><small>Watch on YouTube</small></div><div class="stat"><b>Manager access</b><small>Official Studio sign-in</small></div></section>
-<nav class="tabs"><button class="tab active" data-view="videos">Videos</button><button class="tab" data-view="shorts">Shorts</button><button class="tab" data-view="live">Live</button><button class="tab" data-view="about">About</button></nav>
-<h3 id="heading">Latest videos</h3><iframe class="player" id="player" title="Hakson Pro Gaming uploads" src="https://www.youtube-nocookie.com/embed?listType=user_uploads&amp;list=UCRHbYSZHfDQvxZsJM3vbd4A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><p class="hint" id="hint">Videos use YouTube's official embedded player. Some videos may not allow embedding.</p>
-<section class="card"><h3>Creator tools</h3><p class="muted">Use your authorized Manager account in official YouTube Studio for the tools available to your role.</p><a class="btn" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio ↗</a></section><section class="card"><h3>Privacy</h3><p class="muted">This app displays public channel content only. It never asks for your Google password or claims access to private channel analytics.</p></section></main><footer class="footer">Independent channel hub · Not affiliated with YouTube or Google.</footer>
-<script>const views={videos:['Latest videos','https://www.youtube-nocookie.com/embed/videoseries?list=UURHbYSZHfDQvxZsJM3vbd4A'],shorts:['Shorts','https://www.youtube.com/@haksonprogaming/shorts'],live:['Live streams','https://www.youtube.com/@haksonprogaming/streams'],about:['About this channel',null]};document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));const v=views[b.dataset.view],p=document.getElementById('player');document.getElementById('heading').textContent=v[0];if(v[1]&&v[1].includes('embed')){p.style.display='block';p.src=v[1];document.getElementById('hint').textContent='Playback uses YouTube official embedded player.'}else{p.style.display='none';document.getElementById('hint').textContent=v[1]?'Open '+v[0]+' on YouTube: '+v[1]:'Channel details are available on the public YouTube channel.'}}));</script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0f0f">
+<title>HAKSON PRO GAMING STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f0f;color:#f1f1f1;font:15px Arial,sans-serif}
+header{height:62px;background:#181818;display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1px solid #333;position:sticky;top:0;z-index:5}
+.logo{background:#ff0033;border-radius:12px;padding:11px;font-weight:bold}
+header strong{font-size:17px}
+header span{color:#ff3048}
+main{max-width:1050px;margin:auto;padding:18px}
+.banner{height:175px;border-radius:14px;background:linear-gradient(110deg,#101d39,#24202b,#551526);display:flex;align-items:end;padding:20px}
+.banner h1{font-size:clamp(25px,5vw,40px);margin:0;font-weight:900}
+.profile{display:flex;align-items:center;gap:15px;padding:20px 0;flex-wrap:wrap}
+.avatar{height:78px;width:78px;border-radius:50%;object-fit:cover;background:#252525;border:3px solid #333}
+.details{flex:1;min-width:180px}
+.details h2{margin:0 0 6px}
+.muted{color:#aaa;font-size:13px;line-height:1.6}
+.btn{background:#ff0033;color:white;border:0;border-radius:22px;padding:12px 17px;text-decoration:none;font-weight:bold;display:inline-block}
+h3{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}
+.stat{background:#202020;border-radius:12px;padding:15px}
+.stat b{display:block;font-size:19px;margin-bottom:6px}
+.stat small{color:#aaa}
+.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid #333;margin:15px 0}
+.tab{background:none;color:#aaa;border:0;padding:14px 16px;font-size:15px;white-space:nowrap}
+.tab.active{color:white;border-bottom:3px solid #ff0033}
+.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:black}
+.panel{background:#202020;border-radius:13px;padding:16px;margin-top:20px}
+.panel h3{margin-top:0}
+@media(max-width:550px){main{padding:12px}.banner{height:135px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:15px}.avatar{width:65px;height:65px}}
+</style>
+</head>
+<body>
+<header><div class="logo">HP</div><strong>HAKSON PRO <span>GAMING STUDIO</span></strong></header>
+<main>
+<section class="banner"><h1>HAKSON PRO GAMING</h1></section>
+<section class="profile">
+<img class="avatar" src="https://unavatar.io/youtube/@haksonprogaming" alt="Hakson Pro Gaming logo">
+<div class="details">
+<h2>Hakson Pro Gaming</h2>
+<div class="muted">@haksonprogaming · Official public channel</div>
+<div class="muted">Free Fire Gaming · Videos · Shorts</div>
+</div>
+<a class="btn" href="https://www.youtube.com/@haksonprogaming" target="_blank">YouTube ↗</a>
+</section>
+<section class="stats">
+<div class="stat"><b>14.3M</b><small>Subscribers*</small></div>
+<div class="stat"><b>1.2K+</b><small>Public videos*</small></div>
+<div class="stat"><b>Gaming</b><small>Channel category</small></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-view="videos">Videos</button>
+<button class="tab" data-view="shorts">Shorts</button>
+<button class="tab" data-view="live">Live</button>
+<button class="tab" data-view="about">About</button>
+</nav>
+<h3 id="heading">Latest Videos</h3>
+<iframe class="player" id="player"
+src="https://www.youtube-nocookie.com/embed/videoseries?list=UURHbYSZHfDQvxZsJM3vbd4A"
+title="Hakson Pro Gaming Videos"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen></iframe>
+<p class="muted" id="hint">वीडियो चुनकर यहाँ YouTube के आधिकारिक प्लेयर में देखें।</p>
+<section class="panel">
+<h3>Creator Studio</h3>
+<p class="muted">अपने अधिकृत चैनल मैनेजर अकाउंट से YouTube Studio के Creator Tools इस्तेमाल करें।</p>
+<a class="btn" href="https://studio.youtube.com/" target="_blank">Open YouTube Studio ↗</a>
+</section>
+<section class="panel">
+<h3>Channel</h3>
+<p class="muted">यह ऐप Hakson Pro Gaming के सार्वजनिक वीडियो दिखाता है। निजी Analytics और मैनेजर सुविधाओं के लिए आधिकारिक अनुमति जरूरी है।</p>
+</section>
+</main>
+<script>
+const playlist='UURHbYSZHfDQvxZsJM3vbd4A';
+const views={
+videos:['Latest Videos','https://www.youtube-nocookie.com/embed/videoseries?list='+playlist,'वीडियो चुनकर यहाँ प्ले करें।'],
+shorts:['Shorts','https://www.youtube.com/@haksonprogaming/shorts','Shorts देखने के लिए YouTube खोलें।'],
+live:['Live Streams','https://www.youtube.com/@haksonprogaming/streams','Live streams देखने के लिए YouTube खोलें।'],
+about:['About Hakson Pro Gaming',null,'Hakson Pro Gaming का सार्वजनिक YouTube चैनल।']
+};
+document.querySelectorAll('.tab').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+button.classList.add('active');
+const view=views[button.dataset.view];
+document.getElementById('heading').textContent=view[0];
+const player=document.getElementById('player');
+player.style.display=view[1]&&view[1].includes('embed')?'block':'none';
+if(player.style.display==='block')player.src=view[1];
+document.getElementById('hint').innerHTML=view[1]&&!view[1].includes('embed')
+?'<a style="color:#ff526d" target="_blank" href="'+view[1]+'">Open '+view[0]+' on YouTube ↗</a>'
+:view[2];
+});
+});
+</script>
+</body>
+</html>
